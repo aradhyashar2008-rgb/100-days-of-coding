@@ -2,8 +2,8 @@
 
 int main()
 {
-    int a[100], n, i, j;
-    int found;
+    int a[100], result[100];
+    int n, i, j, product;
 
     printf("Enter array size: ");
     scanf("%d", &n);
@@ -13,24 +13,21 @@ int main()
 
     for (i = 0; i < n; i++)
     {
-        found = 0;
+        product = 1;
 
-        for (j = i - 1; j >= 0; j--)
+        for (j = 0; j < n; j++)
         {
-            if (a[j] > a[i])
-            {
-                printf("%d", a[j]);
-                found = 1;
-                break;
-            }
+            if (i != j)
+                product *= a[j];
         }
 
-        if (!found)
-            printf("-1");
-
-        if (i < n - 1)
-            printf(", ");
+        result[i] = product;
     }
+
+    printf("Result: ");
+
+    for (i = 0; i < n; i++)
+        printf("%d ", result[i]);
 
     return 0;
 }
