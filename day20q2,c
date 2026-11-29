@@ -1,0 +1,38 @@
+#include <stdio.h>
+
+int main()
+{
+    long long binary, result = 0;
+    long long place = 1;
+    int digit, valid = 1;
+
+    printf("Enter a binary number: ");
+    scanf("%lld", &binary);
+
+    if (binary <= 0)
+        valid = 0;
+
+    while (binary > 0)
+    {
+        digit = binary % 10;
+
+        if (digit != 0 && digit != 1)
+        {
+            valid = 0;
+            break;
+        }
+
+        if (digit == 0)
+            result = result + place;
+
+        binary = binary / 10;
+        place = place * 10;
+    }
+
+    if (valid)
+        printf("1's Complement = %lld", result);
+    else
+        printf("Invalid binary number");
+
+    return 0;
+}
