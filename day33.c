@@ -2,8 +2,7 @@
 
 int main()
 {
-    int a[100], n, i, key;
-    int low, high, mid, found = 0;
+    int a[101], n, i, x, pos;
 
     printf("Enter array size: ");
     scanf("%d", &n);
@@ -13,34 +12,24 @@ int main()
     for (i = 0; i < n; i++)
         scanf("%d", &a[i]);
 
-    printf("Enter element to search: ");
-    scanf("%d", &key);
+    printf("Enter element to insert: ");
+    scanf("%d", &x);
 
-    low = 0;
-    high = n - 1;
+    pos = n;
 
-    while (low <= high)
+    while (pos > 0 && a[pos - 1] > x)
     {
-        mid = low + (high - low) / 2;
-
-        if (a[mid] == key)
-        {
-            printf("Found at index %d", mid);
-            found = 1;
-            break;
-        }
-        else if (a[mid] < key)
-        {
-            low = mid + 1;
-        }
-        else
-        {
-            high = mid - 1;
-        }
+        a[pos] = a[pos - 1];
+        pos--;
     }
 
-    if (found == 0)
-        printf("Element not found");
+    a[pos] = x;
+    n++;
+
+    printf("Updated array: ");
+
+    for (i = 0; i < n; i++)
+        printf("%d ", a[i]);
 
     return 0;
 }
