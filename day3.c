@@ -1,18 +1,16 @@
-
 #include <stdio.h>
 
 int main()
 {
-    float length, breadth, area, perimeter;
+    float celsius, fahrenheit;
 
-    printf("Enter length and breadth: ");
-    scanf("%f %f", &length, &breadth);
+    printf("Enter temperature in Celsius: ");
+    scanf("%f", &celsius);
 
-    area = length * breadth;
-    perimeter = 2 * (length + breadth);
+    fahrenheit = (celsius * 9 / 5) + 32;
 
-    printf("Area = %.2f\n", area);
-    printf("Perimeter = %.2f", perimeter);
+    printf("Temperature in Fahrenheit = %.2f",
+           fahrenheit);
 
     return 0;
 }
